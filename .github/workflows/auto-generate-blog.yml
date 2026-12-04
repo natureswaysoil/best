@@ -1,11 +1,10 @@
 name: Auto-Generate Blog Content
 
 on:
-  schedule:
-    # Run every 2 days at 9 AM UTC
-    - cron: '0 9 */2 * *'
-
-  # Allow manual triggering from the GitHub Actions tab
+  # Scheduled runs are turned off (Dec 2026). Publishing a templated post every
+  # two days produced 78 near-duplicate articles on 7 topics, which competed with
+  # each other in search and matches Google's "scaled content abuse" pattern.
+  # New articles should be written and reviewed by hand. Manual runs still work.
   workflow_dispatch:
     inputs:
       force_generate:

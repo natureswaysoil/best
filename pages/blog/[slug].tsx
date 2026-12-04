@@ -180,7 +180,7 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
         {/* Article Content */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="prose prose-lg max-w-none">
-            <BlogMarkdown content={article.content} />
+            <BlogMarkdown content={article.content} title={article.title} />
           </div>
 
           {/* Tags */}
