@@ -18,7 +18,7 @@ const queryValue = (value: string | string[] | undefined) => Array.isArray(value
 
 const FREE_SHIPPING_THRESHOLD_CENTS = Math.max(
   0,
-  Math.round(parseNumber(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD_CENTS, 5000)),
+  Math.round(parseNumber(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD_CENTS, 7500)),
 );
 
 type CheckoutSelection = {
@@ -356,7 +356,7 @@ export default function CheckoutPage() {
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm">
                 <h3 className="font-medium text-blue-800 mb-2">🚚 Shipping Information</h3>
-                <div className="text-blue-700 space-y-1"><p><strong>FREE Standard Shipping</strong> on orders over $50!</p><p>Orders under $50: Standard shipping starts at $4.99</p><p>Expedited ($8.99) and overnight ($19.99) are premium paid services</p></div>
+                <div className="text-blue-700 space-y-1"><p><strong>Free standard shipping</strong> on orders of $75 or more after your discount.</p><p>Orders under $75: flat-rate standard shipping, shown before you pay.</p></div>
               </div>
 
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">

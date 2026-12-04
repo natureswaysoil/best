@@ -104,11 +104,11 @@ export const SHIPPING_METHODS: ShippingMethod[] = [
   {
     id: 'standard',
     name: 'Standard Shipping',
-    description: 'Reliable delivery with tracking (FREE over $50)',
+    description: 'Reliable delivery with tracking (FREE over $75)',
     deliveryDays: { min: 5, max: 8 },
     baseCost: 4.99,
     weightMultiplier: 1.50,
-    freeThreshold: 50.00,
+    freeThreshold: 75.00,
     tracking: true,
     insurance: false,
     businessDaysOnly: true,
