@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import Layout from '../components/Layout';
+import { trackPurchase } from '../lib/ga4';
 
 type ConfirmedOrder = {
   paymentIntentId: string;
@@ -60,6 +61,26 @@ export default function ThankYouPage() {
         if (typeof window !== 'undefined' && data.order.paid) {
           window.sessionStorage.removeItem('nws-checkout-selection');
           window.dispatchEvent(new CustomEvent('nws_purchase', { detail: data.order }));
+          // GA4 purchase for the Buy Now (PaymentIntent) path, deduplicated like /order-success.
+          const trackingKey = `nws-purchase-${data.order.paymentIntentId}`;
+          if (!window.localStorage.getItem(trackingKey)) {
+            const quantity = Number(data.order.quantity) || 1;
+            trackPurchase({
+              transaction_id: data.order.paymentIntentId,
+              value: Number(data.order.amount) || 0,
+              tax: Number(data.order.tax) || 0,
+              shipping: Number(data.order.shipping) || 0,
+              currency: 'USD',
+              items: [{
+                item_id: data.order.sku || undefined,
+                item_name: data.order.productName || 'Nature\'s Way Soil product',
+                item_variant: data.order.sizeName || undefined,
+                price: quantity ? ((Number(data.order.subtotal) || 0) - (Number(data.order.discount) || 0)) / quantity : 0,
+                quantity,
+              }],
+            });
+            window.localStorage.setItem(trackingKey, '1');
+          }
         }
       } catch (confirmError) {
         setError(confirmError instanceof Error ? confirmError.message : 'Unable to confirm this order.');
