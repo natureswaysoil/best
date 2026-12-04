@@ -6,7 +6,8 @@ export default function FruitTreeFertilizerPage() {
       slug="fruit-tree-fertilizer"
       eyebrow="Orchard nutrition and root-zone support"
       title="Fruit Tree Fertilizer with Liquid Biochar for Apples, Peaches, Pears & Citrus"
-      description="A 32 oz concentrate landing page for backyard orchard owners who want stronger roots, better bloom support, fruit set support, and nutrient retention around apple, peach, pear, citrus, fig, plum, mango, and other fruit trees."
+      description="Liquid fruit tree fertilizer with biochar for apples, peaches, pears, citrus and figs. Supports roots, bloom and nutrient retention over the season. 32 oz concentrate."
+      guide={{ href: '/blog/power-of-compost-and-worm-castings-for-soil', label: 'How much compost and worm castings to use' }}
       primaryCta="View Fruit Tree Product"
       primaryHref="/product/fruit-tree-fertilizer"
       secondaryCta="Shop All Products"

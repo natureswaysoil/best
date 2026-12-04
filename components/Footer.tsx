@@ -15,7 +15,7 @@ export default function Footer() {
             </div>
             <p className="text-gray-300 leading-relaxed">
               Family-owned farm providing microbe-rich fertilizers, biochar, and compost. 
-              Safe for kids, pets, and pollinators.
+              Use as directed on the label.
             </p>
             <div className="flex space-x-4">
               <a

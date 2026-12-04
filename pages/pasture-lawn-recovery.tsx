@@ -6,7 +6,8 @@ export default function PastureLawnRecoveryPage() {
       slug="pasture-lawn-recovery"
       eyebrow="Large-area grass and turf recovery"
       title="Liquid Fertilizer for Hay, Pasture, Lawns & Large Public Grounds"
-      description="A traffic landing page for pasture fertilizer, horse-safe lawn support, hay field recovery, food plots, recreation areas, and large turf maintenance."
+      description="Liquid fertilizer for hay fields, pastures, lawns and large public grounds. Horse-safe when used as directed: graze once the spray has dried."
+      guide={{ href: '/blog/horse-pasture-recovery-solutions', label: 'Horse pasture recovery and safe fertilizing' }}
       primaryCta="View Pasture Product"
       primaryHref="/product/NWS_021"
       secondaryCta="Request Bulk Quote"

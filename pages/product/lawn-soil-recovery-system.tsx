@@ -24,7 +24,6 @@ const variants = [
     price: 49.99,
     image: `/images/products/NWS_024/main.svg?v=${imageVersion}`,
     coverage: 'Makes up to 128 gallons',
-    badge: 'Best Seller',
   },
   {
     productId: 'NWS_024_25GAL',

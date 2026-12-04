@@ -32,7 +32,7 @@ export default function HeroVideoOptimized() {
             Natural Fertilizer for Greener Lawns, Healthier Gardens &amp; Pastures
           </h1>
           <p className="mt-3 md:mt-4 text-base md:text-xl lg:text-2xl opacity-95 max-w-3xl mx-auto">
-            Microbe-rich fertilizers, biochar, and compost from our family farm — safe for kids, pets, and pollinators.
+            Microbe-rich fertilizers, biochar, and compost from our family farm. Pet- and kid-friendly when used as directed.
           </p>
           <div className="mt-5 md:mt-7 flex items-center justify-center gap-3 md:gap-4">
             <Link href="/shop" className="inline-block bg-green-600 hover:bg-green-700 focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:outline-none px-6 md:px-7 py-3 md:py-3.5 rounded-2xl font-semibold shadow-lg transition-colors">

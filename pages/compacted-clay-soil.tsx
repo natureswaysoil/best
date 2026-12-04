@@ -6,7 +6,9 @@ export default function CompactedClaySoilPage() {
       slug="compacted-clay-soil"
       eyebrow="Professional liquid soil recovery for hard lawns"
       title="Fix Compacted Clay Soil Without Tilling the Whole Lawn"
-      description="Build a serious soil-recovery program for hard clay, poor drainage, dry spots, and weak roots with concentrated humic, fulvic, kelp, and soil-building products sized for whole-lawn treatment."
+      description="Humic, fulvic and kelp conditioners that support water movement and roots in hard clay lawns. Works best alongside core aeration. Sizes to 2.5 gal."
+      seoTitle="Clay Soil Conditioner for Compacted Lawns | Nature's Way Soil"
+      guide={{ href: '/blog/revive-compacted-clay-soil', label: 'How to fix compacted clay soil (core vs liquid aeration)' }}
       primaryCta="Build My Soil Recovery Program"
       primaryHref="/product/NWS_011"
       problems={[

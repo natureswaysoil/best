@@ -6,7 +6,8 @@ export default function LiquidBiocharProductPage() {
       slug="liquid-biochar"
       eyebrow="Activated biochar with humic, fulvic and kelp"
       title="Liquid Biochar Soil Conditioner for Gardens, Lawns, Trees, Containers & Raised Beds"
-      description="A product-focused landing page for Nature's Way Soil Liquid Biochar with Humates, a concentrated soil conditioner built around 5-micron biochar, humic acid, fulvic acid, kelp, and soil biology support."
+      description="Sprayable liquid biochar with humic acid, fulvic acid and kelp for gardens, lawns, trees, containers and raised beds. No tilling or raking needed."
+      guide={{ href: '/blog/liquid-biochar-water-retention-lawns', label: 'Liquid biochar: rates and results' }}
       primaryCta="View Liquid Biochar Product"
       primaryHref="/product/liquid-biochar-soil-conditioner"
       secondaryCta="View Biochar Restoration Page"

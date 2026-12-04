@@ -157,9 +157,9 @@ export default function ExitIntentPopup({ onClose }: ExitIntentPopupProps) {
                   <Gift className="w-10 h-10" />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold mb-2">Wait! Don't Leave Empty-Handed</h2>
+              <h2 className="text-3xl font-bold mb-2">Save 15% when you buy direct</h2>
               <p className="text-nature-green-100 text-xl">
-                Get 15% off your first order of our premium soil products
+                Ordering from our farm instead of Amazon saves you 15%
               </p>
             </div>
 
@@ -167,7 +167,7 @@ export default function ExitIntentPopup({ onClose }: ExitIntentPopupProps) {
             <div className="p-8">
               <div className="text-center mb-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                  Join thousands of happy gardeners!
+                  Dog-spot, lawn and soil tips from our farm
                 </h3>
                 <p className="text-gray-600">
                   Get your discount code and exclusive gardening tips delivered to your inbox.

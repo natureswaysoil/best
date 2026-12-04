@@ -10,7 +10,7 @@ export default function PastureHayFarmers() {
         <title>Hay Field & Pasture Fertilizer for Farmers - Nature's Way Soil</title>
         <meta
           name="description"
-          content="Nature's Way Soil Horse Safe Hay & Pasture Fertilizer. Microbial nitrogen formula grows greener, denser hay fields and pastures. Safe for horses and livestock."
+          content="Microbial liquid fertilizer for hay fields, horse pastures and lawns. Graze once the spray has dried, as directed on the label. 1 and 2.5 gal sizes."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://www.natureswaysoil.com/pasture-hay-farmers" />
@@ -93,7 +93,7 @@ export default function PastureHayFarmers() {
                 {
                   icon: <Shield className="w-8 h-8 text-nature-green-600" />,
                   title: 'Safe for Horses &amp; Livestock',
-                  body: 'No synthetic chemicals, no harmful runoff. Horses and cattle can return to pasture just 2 hours after application — no blackout period.',
+                  body: 'Made with natural ingredients. Used as directed, horses and cattle can return to pasture once the spray has dried, typically about 2 hours after application.',
                 },
               ].map((item) => (
                 <div key={item.title} className="bg-gray-50 rounded-2xl p-8 text-center">
@@ -133,7 +133,7 @@ export default function PastureHayFarmers() {
                 </p>
                 <ul className="space-y-3 mb-8">
                   {[
-                    'Safe for horses and all livestock — no waiting period',
+                    'Horses and livestock may graze once the spray has dried (about 2 hours), when used as directed',
                     'Microbial nitrogen for sustained, even growth',
                     'Greener lawns and pastures in weeks',
                     'Improves soil structure and water retention',

@@ -5,7 +5,7 @@ import { Check, Leaf, Pause, Play, Shield, ShoppingCart, Truck, Volume2, VolumeX
 import Layout from '../components/Layout';
 import { addCartItem } from '../lib/cart';
 import { trackAddToCart, trackViewItem } from '../lib/ga4';
-import { FarmTransparency, WhyItWorks, HonestValue, PracticalGuidance, HelpfulContact, GentleGuarantee } from './AuthenticConversion';
+import { FarmTransparency, WhyItWorks, PracticalGuidance, HelpfulContact, GentleGuarantee } from './AuthenticConversion';
 
 type SizeOption = { name: string; price: number; sku?: string };
 interface Product {
@@ -189,7 +189,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
       <div className="max-w-5xl mx-auto mt-16 grid lg:grid-cols-2 gap-8">
         <div className="space-y-6"><FarmTransparency/><WhyItWorks product={product}/><PracticalGuidance product={product}/></div>
-        <div className="space-y-6"><HonestValue product={product}/><HelpfulContact/><GentleGuarantee/></div>
+        <div className="space-y-6"><HelpfulContact/><GentleGuarantee/></div>
       </div>
     </div>
 
