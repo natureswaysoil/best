@@ -6,7 +6,8 @@ export default function LawnSoilRecoverySystemPage() {
       slug="lawn-soil-recovery-system"
       eyebrow="Humic, fulvic and kelp root-zone support"
       title="Lawn & Soil Recovery System for Yellow Grass, Weak Roots & Tired Soil"
-      description="A product-focused landing page for Nature's Way Soil Lawn & Soil Recovery System, a 1 gallon concentrate with liquid humic acid, fulvic acid, and kelp for lawns, gardens, landscapes, and root development support."
+      description="Humic acid, fulvic acid and kelp concentrate that supports roots and soil structure in yellow, stressed or tired lawns. 32 oz to 2.5 gallon sizes."
+      guide={{ href: '/blog/humic-acid-kelp-lawn-health-recovery', label: 'What humic acid and kelp do for lawns' }}
       primaryCta="View Humic & Fulvic Product"
       primaryHref="/product/NWS_011"
       secondaryCta="Shop All Products"

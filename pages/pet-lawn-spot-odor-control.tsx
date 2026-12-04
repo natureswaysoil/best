@@ -6,7 +6,9 @@ export default function PetLawnSpotOdorControlPage() {
       slug="pet-lawn-spot-odor-control"
       eyebrow="Outdoor pet odor and lawn spot support"
       title="Pet Lawn Spot & Outdoor Odor Control for Lawns, Kennels, Patios & Turf"
-      description="A buyer-focused guide for pet lawn spots, outdoor odor, kennels, patios, concrete, artificial turf, dog runs, and facility pet relief areas."
+      description="Soil-level treatment for pet urine spots and odor on lawns, dog runs and kennel areas. Not a dye. Bulk sizes and quotes for facilities."
+      seoTitle="Outdoor Pet Odor & Lawn Spot Control | Nature's Way Soil"
+      guide={{ href: '/blog/dog-urine-spot-repair-lawn-health', label: 'How to fix dog urine spots on your lawn' }}
       primaryCta="View Lawn Spot Repair"
       primaryHref="/dog-urine-lawn-repair"
       secondaryCta="Request Facility Quote"

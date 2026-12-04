@@ -6,7 +6,9 @@ export default function LiquidBiocharSoilRestorationPage() {
       slug="liquid-biochar-soil-restoration"
       eyebrow="Biobased carbon for soil-building programs"
       title="Liquid Biochar for Soil Restoration, Lawn Recovery & Public Grounds"
-      description="Learn where liquid biochar fits for poor soil, landscape beds, turf recovery, sustainability programs, and government grounds-maintenance projects."
+      description="Where liquid biochar fits in turf and landscape programs for parks, schools and agencies: what it does, rates, sizes and how to request a quote."
+      seoTitle="Liquid Biochar for Parks & Public Grounds | Nature's Way Soil"
+      guide={{ href: '/blog/liquid-biochar-water-retention-lawns', label: 'Liquid biochar: rates and results' }}
       primaryCta="Request Biochar Quote"
       primaryHref="/government#quote-request"
       problems={[

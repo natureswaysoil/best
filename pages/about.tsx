@@ -7,7 +7,7 @@ export default function About() {
     <>
       <Head>
         <title>About Us - Nature's Way Soil</title>
-        <meta name="description" content="Learn about our family farm and three generations of soil expertise. Discover why thousands of gardeners trust Nature's Way Soil for healthier plants." />
+        <meta name="description" content="Nature's Way Soil is a family farm in Snow Hill, North Carolina making liquid fertilizers, biochar and living compost for lawns, gardens and pastures." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -91,7 +91,7 @@ export default function About() {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Safe & Natural</h3>
                 <p className="text-gray-600">
-                  Every product we make is safe for children, pets, and pollinators.
+                  Used as directed, every product we make is safe around children, pets, and pollinators.
                 </p>
               </div>
 

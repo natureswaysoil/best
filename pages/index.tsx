@@ -113,7 +113,7 @@ export default function Home({ featuredProducts, boneMealSizes }: HomeProps) {
             <div>
               <p className="text-sm font-bold tracking-widest text-nature-green-700 uppercase mb-2">Best places to start</p>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Popular problem-solvers</h2>
-              <p className="text-gray-600 mt-2">Selected for clear use cases and strong customer intent.</p>
+              <p className="text-gray-600 mt-2">Good places to start, by the problem you're solving.</p>
             </div>
             <Link href="/shop" className="btn-secondary inline-flex items-center">Shop all products<ArrowRight className="w-4 h-4 ml-2" /></Link>
           </div>

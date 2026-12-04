@@ -80,7 +80,7 @@ export default function GuidePage() {
             </ol>
 
             <div className="mt-6 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">
-              Safe for kids, pets, and beneficial insects. Built for long-term soil health.
+              Safe around kids, pets, and beneficial insects when used as directed. Built for long-term soil health.
             </div>
           </div>
 

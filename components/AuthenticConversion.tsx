@@ -14,14 +14,14 @@ type ProductInfo = {
 };
 
 // Authentic farm transparency - real stories, not fake badges
-export const FarmTransparency = ({ weeklyUpdate }: { weeklyUpdate?: string }) => (
+export const FarmTransparency = ({ weeklyUpdate }: { weeklyUpdate?: string }) => !weeklyUpdate ? null : (
   <div className="bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
     <div className="flex items-start gap-3">
       <span className="text-2xl">🚜</span>
       <div>
         <h4 className="font-medium text-green-800 mb-1">Fresh from Our Farm This Week</h4>
         <p className="text-green-700 text-sm leading-relaxed">
-          {weeklyUpdate || "Just finished brewing this week's batch of liquid fertilizer on Tuesday. The microbes are active and ready to work in your soil. We'll ship it Thursday so you get maximum potency."}
+          {weeklyUpdate}
         </p>
         <p className="text-xs text-green-600 mt-2 italic">
           - The Nature's Way Soil Family
@@ -37,20 +37,20 @@ export const WhyItWorks = ({ product }: { product: ProductInfo }) => {
     if (category === 'Fertilizer') {
       return {
         title: "Why Liquid Fertilizer Works Better",
-        explanation: "Liquid fertilizers are absorbed 8x faster than granules because plants can uptake nutrients immediately through their roots and leaves. The living microbes start colonizing your soil within hours.",
-        science: "Each drop contains billions of beneficial bacteria that form symbiotic relationships with plant roots, dramatically improving nutrient absorption."
+        explanation: "Liquid feeds mix into water and reach the root zone as you apply them, so roots can use them sooner than dry products that must break down first.",
+        science: "Beneficial soil microbes work alongside plant roots and help make nutrients available over time."
       };
     } else if (category === 'Compost') {
       return {
         title: "The Science of Living Compost",
-        explanation: "Unlike bagged compost that sits for months, our living compost is teeming with active microorganisms that immediately begin improving soil structure and plant health.",
+        explanation: "Our living compost blends aged compost, worm castings and biochar, which add organic matter and soil life that improve structure over time.",
         science: "The combination of worm castings, biochar, and active compost creates a permanent habitat for beneficial soil life."
       };
     } else if (category === 'Soil Amendment') {
       return {
         title: "How Biochar Transforms Soil",
-        explanation: "Activated biochar creates permanent homes for soil microbes while improving water retention by up to 40%. Think of it as building apartments for beneficial bacteria.",
-        science: "The porous structure of biochar provides 300+ square meters of surface area per gram - incredible habitat for soil life."
+        explanation: "Biochar is porous carbon that holds water and nutrients and gives soil microbes a place to live. Think of it as building apartments for beneficial bacteria.",
+        science: "Biochar is very stable, so it keeps working in the soil for years, unlike compost, which breaks down within a season or two."
       };
     }
     return {

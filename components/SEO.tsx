@@ -22,8 +22,8 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = 'Nature\'s Way Soil - Premium Organic Fertilizer & Soil Amendments | Pet & Kid Safe',
-  description = 'Premium organic liquid fertilizers, activated biochar, and living compost. Made fresh weekly on our family farm. Safe for kids, pets & pollinators. Free shipping on orders $50+.',
+  title = 'Nature\'s Way Soil | Natural Lawn, Soil & Pasture Care',
+  description = 'Natural liquid fertilizers, soil amendments, biochar and living compost from our family farm in Snow Hill, NC. Pet-safe when used as directed.',
   image = 'https://www.natureswaysoil.com/images/hero-poster.jpg',
   url = 'https://www.natureswaysoil.com',
   type = 'website',

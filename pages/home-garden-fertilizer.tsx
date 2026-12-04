@@ -10,7 +10,7 @@ export default function HomeGardenFertilizer() {
         <title>Natural Home Garden Fertilizer - Nature's Way Soil</title>
         <meta
           name="description"
-          content="Supercharge your home garden with Nature's Way Soil organic liquid fertilizers. Made fresh weekly with billions of living microbes. Safe for kids, pets, and pollinators."
+          content="Liquid fertilizers and living compost for vegetables, tomatoes, fruit trees and flowers, made in small batches on our NC family farm. Pet-friendly when used as directed."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://www.natureswaysoil.com/home-garden-fertilizer" />
@@ -90,7 +90,7 @@ export default function HomeGardenFertilizer() {
                 {
                   icon: <Shield className="w-8 h-8 text-nature-green-600" />,
                   title: '100% Safe for Families',
-                  body: 'No harmful chemicals — our formulas are safe for children, pets, and pollinators, making them perfect for backyard food gardens.',
+                  body: 'No harmful chemicals — used as directed, our formulas are safe around children, pets, and pollinators, making them perfect for backyard food gardens.',
                 },
               ].map((item) => (
                 <div key={item.title} className="bg-gray-50 rounded-2xl p-8 text-center">
@@ -280,7 +280,7 @@ export default function HomeGardenFertilizer() {
                 <CheckCircle className="w-4 h-4 text-nature-green-600" /> Made fresh weekly
               </span>
               <span className="flex items-center gap-1">
-                <CheckCircle className="w-4 h-4 text-nature-green-600" /> Pet &amp; kid safe
+                <CheckCircle className="w-4 h-4 text-nature-green-600" /> Pet &amp; kid safe when used as directed
               </span>
             </div>
           </div>

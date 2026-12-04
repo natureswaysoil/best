@@ -3,7 +3,6 @@ import { ArrowRight, CheckCircle, HelpCircle, Leaf, Mail, ShieldCheck } from 'lu
 import Layout from './Layout';
 import SEO from './SEO';
 import { trackProductCtaClick } from '../lib/ga4';
-import { buildTrackedPath, UTM_MEDIUM } from '../lib/utm';
 
 export interface SeoProductCard {
   name: string;
@@ -30,8 +29,12 @@ interface SeoProblemLandingPageProps {
   solutionSteps: string[];
   products: SeoProductCard[];
   faqs: SeoFaq[];
-  keywords: string[];
+  /** Not rendered (a visible keyword list reads as stuffing); kept so existing pages compile. */
+  keywords?: string[];
   audienceNote: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  guide?: { href: string; label: string };
 }
 
 export default function SeoProblemLandingPage({
@@ -42,23 +45,21 @@ export default function SeoProblemLandingPage({
   primaryCta,
   primaryHref,
   secondaryCta = 'Request Bulk Quote',
-  secondaryHref = 'mailto:natureswaysoil@gmail.com?subject=Nature%27s%20Way%20Soil%20Quote%20Request',
+  secondaryHref = '/contact',
   problems,
   solutionSteps,
   products,
   faqs,
-  keywords,
   audienceNote,
+  seoTitle,
+  seoDescription,
+  guide,
 }: SeoProblemLandingPageProps) {
   const pageUrl = `https://www.natureswaysoil.com/${slug}`;
-  const primaryTrackedHref = primaryHref.startsWith('/')
-    ? buildTrackedPath(primaryHref, {
-      source: 'seo_problem_page',
-      medium: UTM_MEDIUM.BLOG,
-      campaign: `southeast_${slug}`,
-      content: 'hero_primary',
-    })
-    : primaryHref;
+  // Internal links stay plain: UTM tags on internal links create duplicate URLs and
+  // overwrite the visitor's real source (e.g. Google organic) in GA4. Clicks are
+  // still recorded by trackProductCtaClick.
+  const primaryTrackedHref = primaryHref;
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -75,7 +76,7 @@ export default function SeoProblemLandingPage({
 
   return (
     <>
-      <SEO title={`${title} | Nature's Way Soil`} description={description} url={pageUrl} type="website" />
+      <SEO title={seoTitle ?? `${title} | Nature's Way Soil`} description={seoDescription ?? description} url={pageUrl} type="website" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -92,6 +93,12 @@ export default function SeoProblemLandingPage({
                 {title}
               </h1>
               <p className="mb-8 text-xl leading-relaxed text-gray-700">{description}</p>
+              {guide && (
+                <p className="mb-8 text-gray-700">
+                  New to this? Start with our guide:{' '}
+                  <Link href={guide.href} className="font-semibold text-nature-green-700 underline">{guide.label}</Link>
+                </p>
+              )}
               <div className="flex flex-col gap-4 sm:flex-row">
                 <Link
                   href={primaryTrackedHref}
@@ -122,13 +129,7 @@ export default function SeoProblemLandingPage({
               </div>
               <h2 className="mb-4 text-2xl font-bold text-gray-900">Best fit for</h2>
               <p className="mb-6 leading-relaxed text-gray-700">{audienceNote}</p>
-              <div className="flex flex-wrap gap-2">
-                {keywords.map((keyword) => (
-                  <span key={keyword} className="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-800">
-                    {keyword}
-                  </span>
-                ))}
-              </div>
+              <p className="text-sm font-semibold text-green-800">Save 15% when you buy direct · 30-day returns on unused products (see Terms)</p>
             </div>
           </div>
         </section>
@@ -136,8 +137,8 @@ export default function SeoProblemLandingPage({
         <section className="bg-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Problems this page helps solve</h2>
-              <p className="text-lg text-gray-600">Searchers usually arrive with a problem. These pages move them from problem to product or quote request.</p>
+              <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Signs you are dealing with this</h2>
+              <p className="text-lg text-gray-600">If any of these sound like your yard, the soil underneath needs help, not just more fertilizer.</p>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {problems.map((problem) => (
@@ -156,7 +157,7 @@ export default function SeoProblemLandingPage({
               <div>
                 <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-nature-green-700">Simple plan</p>
                 <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">How Nature&apos;s Way Soil recommends handling it</h2>
-                <p className="text-lg leading-relaxed text-gray-700">Use this section as the bridge between education and the product recommendation. It keeps the page useful for Google while giving buyers a clear next step.</p>
+                <p className="text-lg leading-relaxed text-gray-700">Work on the soil first, then keep it going with a simple routine. Most lawns need several weeks of steady care, not a single application.</p>
               </div>
               <div className="space-y-4">
                 {solutionSteps.map((step, index) => (
@@ -177,18 +178,11 @@ export default function SeoProblemLandingPage({
             <div className="mb-12 max-w-3xl">
               <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-nature-green-700">Recommended products</p>
               <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Start with the product that matches the job</h2>
-              <p className="text-lg text-gray-600">Each recommendation links visitors to a product page, a funnel page, or a quote request path.</p>
+              <p className="text-lg text-gray-600">Pick the product that fits the job. Each link shows sizes, prices, mixing rates and directions.</p>
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {products.map((product) => {
-                const trackedHref = product.href.startsWith('/')
-                  ? buildTrackedPath(product.href, {
-                    source: 'seo_problem_page',
-                    medium: UTM_MEDIUM.BLOG,
-                    campaign: `southeast_${slug}`,
-                    content: 'product_recommendation',
-                  })
-                  : product.href;
+                const trackedHref = product.href;
 
                 return (
                   <div key={product.name} className="flex flex-col rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg">
@@ -198,14 +192,14 @@ export default function SeoProblemLandingPage({
                     <Link
                       href={trackedHref}
                       onClick={() => trackProductCtaClick({
-                        cta_label: 'View next step',
+                        cta_label: 'See sizes & prices',
                         page_path: `/${slug}`,
                         destination: product.href,
                         campaign_id: `southeast_${slug}`,
                       })}
                       className="inline-flex items-center font-bold text-nature-green-700 hover:text-nature-green-800"
                     >
-                      View next step
+                      See sizes &amp; prices
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </div>

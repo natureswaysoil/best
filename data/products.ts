@@ -67,13 +67,13 @@ export const allProducts: ProductData[] = [
     name: 'Horticultural Activated Charcoal - 4 Quarts',
     price: 29.99,
     image: '/images/products/NWS_002/main.jpg',
-    description: 'Premium activated biochar for plants, terrariums, and soil conditioning. Improves drainage, filters toxins, and provides habitat for beneficial microbes.',
+    description: 'Premium activated biochar for plants, terrariums, and soil conditioning. Improves drainage and provides habitat for beneficial microbes.',
     category: 'Soil Amendment',
     tags: ['biochar', 'activated-charcoal', 'terrarium', 'drainage', 'soil-conditioning'],
     features: [
       'Creates permanent habitat for soil microbes',
-      'Improves water retention by up to 40%',
-      'Filters toxins and heavy metals from soil',
+      'Helps soil hold water and nutrients',
+      'Porous carbon that gives beneficial microbes a place to live',
       'Enhances nutrient holding capacity',
       'Improves soil drainage and aeration',
       'Lightweight and easy to mix',
@@ -221,7 +221,7 @@ export const allProducts: ProductData[] = [
     category: 'Soil Amendment',
     tags: ['humic-acid', 'fulvic-acid', 'kelp', 'soil-conditioner', 'organic', 'nutrient-uptake'],
     features: [
-      'Enhances nutrient uptake dramatically',
+      'Supports nutrient uptake',
       'Stimulates beneficial microbial activity',
       'Boosts overall plant vigor',
       'Carbon-rich soil amendment',
@@ -260,7 +260,7 @@ export const allProducts: ProductData[] = [
     category: 'Fertilizer',
     tags: ['bone-meal', 'phosphorus', 'calcium', 'liquid', 'root-development', 'flowering'],
     features: [
-      '25% hydrolyzed bone meal for instant availability',
+      '25% hydrolyzed bone meal in liquid form, ready to mix and apply',
       '5% calcium for strong cell structure',
       '10% phosphorus (P₂O₅) for roots and flowers',
       'Promotes robust root development',
@@ -297,12 +297,12 @@ export const allProducts: ProductData[] = [
     category: 'Compost',
     tags: ['compost', 'worm-castings', 'biochar', 'living-soil', 'microbes', 'duckweed'],
     features: [
-      'Contains billions of beneficial soil microbes',
+      'Contains beneficial soil microbes',
       '20% Premium Worm Castings for slow-release nutrition',
       '20% Activated BioChar for soil structure',
       '60% Weed-Free Compost base',
       'Fermented Duckweed Extract for enhanced microbiology',
-      'Enriches soil biology dramatically',
+      'Supports soil biology over time',
       'Stimulates healthy root development',
       'Provides slow-release nutrition'
     ],
@@ -355,7 +355,7 @@ export const allProducts: ProductData[] = [
       { name: '1 Gallon', price: 59.99, sku: 'T0-MB9Q-JIKC' }
     ],
     usage: [
-      'Shake bottle vigorously before every use to activate neutralizing microbes.',
+      'Shake bottle vigorously before every use.',
       'For fresh spots, mix 4 ounces with 1 gallon of water and saturate the area immediately.',
       'For stubborn burn spots, pre-wet soil and apply undiluted product until runoff.',
       'Reapply every 1-2 weeks in high-traffic areas to maintain soil balance and odor control.'
@@ -373,7 +373,7 @@ export const allProducts: ProductData[] = [
     features: [
       'Makes up to 512 gallons of nutrient solution',
       'Perfectly balanced nutrition for rapid growth',
-      'Pet-safe and chemical-free formula',
+      'Pet-safe when used as directed',
       'Made fresh weekly with live microbes',
       'Ideal for hydroponic and aquaponic systems',
       'Perfect for indoor growing and greenhouses',
@@ -415,7 +415,7 @@ export const allProducts: ProductData[] = [
       'Improves soil structure and root health',
       'Compatible with all grass types',
       'Safe for new sod and established lawns',
-      'Used by professional turf managers'
+      'Sized for large lawns and turf areas'
     ],
     images: [
       '/images/products/NWS_018/main.jpg',
@@ -449,7 +449,7 @@ export const allProducts: ProductData[] = [
     category: 'Fertilizer',
     tags: ['hay', 'pasture', 'lawn', 'horse-safe', 'livestock', 'microbial', 'nitrogen'],
     features: [
-      'Safe for horses and livestock - no waiting period',
+      'Horses and livestock may graze once the spray has dried (typically about 2 hours); use as directed',
       'Microbial nitrogen blend for sustained growth',
       'Creates greener lawns and pastures',
       'Improves soil structure naturally',

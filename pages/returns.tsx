@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Head from 'next/head';
 import Layout from '../components/Layout';
 
@@ -22,14 +23,12 @@ export default function Returns() {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Our Return Policy</h2>
               <p className="text-gray-600 leading-relaxed mb-4">
-                We stand behind the quality of every product we ship from our farm. If you are not satisfied
-                with your purchase for any reason, you may request a return or exchange within
-                <strong> 30 days</strong> of the delivery date.
+                Unused products in their original packaging can be returned within
+                <strong> 30 days</strong> of delivery. Some products may not be eligible for return.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Items must be in their original, unopened packaging to be eligible for a full refund.
-                Opened products may be eligible for a partial refund or store credit at our discretion,
-                particularly if there is a product quality concern.
+                Return shipping is paid by the customer unless the item arrived damaged, defective or
+                incorrect. See our <Link href="/terms" className="underline">Terms of Service</Link> for details.
               </p>
             </section>
 

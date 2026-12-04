@@ -13,7 +13,7 @@ export const TrustIndicators = ({ className = '' }: { className?: string }) => (
     </div>
     <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-1.5">
       <span className="text-blue-600">🛡️</span>
-      <span className="text-sm font-medium text-blue-800">Safe for Kids & Pets</span>
+      <span className="text-sm font-medium text-blue-800">Kid &amp; Pet Safe When Used as Directed</span>
     </div>
     <div className="flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-lg px-3 py-1.5">
       <span className="text-orange-600">✅</span>
