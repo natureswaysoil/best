@@ -282,7 +282,7 @@ export default function CheckoutPage() {
     const subtotalAfterDiscountCents = subtotalCents - discountCents;
     const shippingCentsValue = breakdown ? breakdown.shipping : null;
     const taxCentsValue = breakdown ? breakdown.tax : null;
-    const totalCentsValue = breakdown ? breakdown.total - discountCents : null;
+    const totalCentsValue = breakdown ? breakdown.total : null; // server total already includes the discount
     const subtotalDisplay = formatCurrency(subtotalCents);
     const subtotalAfterDiscountDisplay = formatCurrency(subtotalAfterDiscountCents);
     const shippingDisplay = shippingCentsValue !== null ? formatCurrency(shippingCentsValue) : 'Calculated at payment step';
