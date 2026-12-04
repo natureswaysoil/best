@@ -27,10 +27,26 @@ function inline(text: string): ReactNode[] {
   return nodes;
 }
 
-export default function BlogMarkdown({ content }: { content: string }) {
+const normalizeHeading = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+// The article page already renders the title as the page's H1. Many older
+// articles repeat the title as their first markdown heading, which produced a
+// duplicate heading. Drop that first line when it matches the title.
+function withoutRepeatedTitle(lines: string[], title?: string): string[] {
+  if (!title) return lines;
+  const first = lines.findIndex((line) => line.trim() !== '');
+  if (first === -1) return lines;
+  const match = lines[first].match(/^#{1,2} (.*)$/);
+  if (match && normalizeHeading(match[1]) === normalizeHeading(title)) {
+    return [...lines.slice(0, first), ...lines.slice(first + 1)];
+  }
+  return lines;
+}
+
+export default function BlogMarkdown({ content, title }: { content: string; title?: string }) {
   return (
     <div className="article-content">
-      {content.split('\n').map((line, index) => {
+      {withoutRepeatedTitle(content.split('\n'), title).map((line, index) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={index} className="h-3" />;
         if (line.startsWith('# ')) return <h1 key={index} className="mb-6 mt-8 text-3xl font-bold text-gray-900">{inline(line.slice(2))}</h1>;
