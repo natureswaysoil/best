@@ -5,6 +5,7 @@ import BlogImage from '../../components/BlogImage';
 import BlogMarkdown from '../../components/BlogMarkdown';
 import { useEffect, useState } from 'react';
 import Layout from '../../components/Layout';
+import { GUIDE_CTA, GUIDE_IMAGE } from '../../data/guides';
 import { 
   getAllBlogArticles, 
   getBlogArticleBySlug, 
@@ -39,46 +40,27 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
     });
   };
 
-  const formatContent = (content: string) => {
-    // Convert markdown-style headers to HTML
-    return content
-      .split('\n')
-      .map((line, index) => {
-        if (line.startsWith('# ')) {
-          return `<h1 key=${index} class="text-3xl font-bold text-gray-900 mb-6 mt-8">${line.slice(2)}</h1>`;
-        } else if (line.startsWith('## ')) {
-          return `<h2 key=${index} class="text-2xl font-bold text-gray-900 mb-4 mt-6">${line.slice(3)}</h2>`;
-        } else if (line.startsWith('### ')) {
-          return `<h3 key=${index} class="text-xl font-semibold text-gray-900 mb-3 mt-5">${line.slice(4)}</h3>`;
-        } else if (line.startsWith('**') && line.endsWith('**')) {
-          return `<p key=${index} class="font-bold text-gray-900 mb-3">${line.slice(2, -2)}</p>`;
-        } else if (line.trim() === '') {
-          return '<br />';
-        } else if (line.startsWith('- ')) {
-          return `<li key=${index} class="text-gray-700 mb-1">${line.slice(2)}</li>`;
-        } else {
-          return `<p key=${index} class="text-gray-700 mb-4 leading-relaxed">${line}</p>`;
-        }
-      })
-      .join('');
-  };
-
-  // Check if article has video
-  const videoUrl = `/videos/blog/${article.slug}.mp4`;
-  const videoWebmUrl = `/videos/blog/${article.slug}.webm`;
-  const videoPosterUrl = `/videos/blog/${article.slug}-poster.jpg`;
+  const SITE = 'https://www.natureswaysoil.com';
+  const articleUrl = `${SITE}/blog/${article.slug}`;
+  // Featured image files don't exist yet; use the related product photo so
+  // og:image and structured data never point at a 404.
+  const shareImage = `${SITE}${GUIDE_IMAGE[article.slug] ?? '/images/hero-poster.jpg'}`;
+  const modified = article.updatedAt || article.publishedAt;
+  const cta = GUIDE_CTA[article.slug] ?? { href: '/shop', button: 'Shop lawn and soil products' };
 
   return (
     <Layout>
       <Head>
-        <title>{`${article.seoTitle || article.title} - Nature's Way Soil Blog`}</title>
+        <title>{`${article.seoTitle || article.title} | Nature's Way Soil`}</title>
         <meta 
           name="description" 
           content={article.seoDescription || article.excerpt}
         />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.excerpt} />
-        <meta property="og:image" content={article.featuredImage} />
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:url" content={articleUrl} />
+        <meta property="article:modified_time" content={modified} />
         <meta property="og:type" content="article" />
         <meta property="article:author" content={article.author} />
         <meta property="article:published_time" content={article.publishedAt} />
@@ -95,8 +77,8 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
             "headline": article.title,
             "description": article.seoDescription || article.excerpt,
             "datePublished": article.publishedAt,
-            "dateModified": article.updatedAt || article.publishedAt,
-            "image": article.featuredImage,
+            "dateModified": modified,
+            "image": shareImage,
             "url": `https://www.natureswaysoil.com/blog/${article.slug}`,
             "author": {
               "@type": "Organization",
@@ -105,11 +87,9 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
             },
             "publisher": {
               "@type": "Organization",
+              "@id": "https://www.natureswaysoil.com/#organization",
               "name": "Nature's Way Soil",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.natureswaysoil.com/images/logo.png"
-              }
+              "url": "https://www.natureswaysoil.com"
             },
             "mainEntityOfPage": {
               "@type": "WebPage",
@@ -121,8 +101,20 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={article.title} />
         <meta name="twitter:description" content={article.seoDescription || article.excerpt} />
-        <meta name="twitter:image" content={article.featuredImage?.startsWith?.("http") ? article.featuredImage : `https://www.natureswaysoil.com/images/blog/${article.slug}.jpg`} />
-        <meta name="twitter:site" content="@NaturesWaySoil" />
+        <meta name="twitter:image" content={shareImage} />
+        <meta name="twitter:site" content="@natureswaysoil" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE}/` },
+              { "@type": "ListItem", "position": 2, "name": "Guides", "item": `${SITE}/blog` },
+              { "@type": "ListItem", "position": 3, "name": article.title, "item": articleUrl },
+            ],
+          })}}
+        />
 
       </Head>
 
@@ -135,7 +127,7 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
       <article className="bg-white">
         {/* Hero Section with Video/Image */}
         <div className="relative bg-gradient-to-b from-gray-900 to-gray-700 text-white overflow-hidden">
-          <div className="absolute inset-0"><BlogImage src={article.featuredImage} alt={article.title} priority className="object-cover opacity-40" /></div>
+          <div className="absolute inset-0"><BlogImage src={GUIDE_IMAGE[article.slug] ?? article.featuredImage} alt={article.title} className="object-cover opacity-40" /></div>
           
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
             {/* Breadcrumb */}
@@ -160,6 +152,9 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
                 <time dateTime={article.publishedAt}>
                   {formatDate(article.publishedAt)}
                 </time>
+                {article.updatedAt && article.updatedAt !== article.publishedAt && (
+                  <span className="ml-2">· Updated <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time></span>
+                )}
                 <span>•</span>
                 <span>{article.readTime} min read</span>
               </div>
@@ -209,8 +204,8 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">{article.author}</h3>
                 <p className="text-gray-600 mt-1">
-                  Expert gardening team at Nature's Way Soil, dedicated to helping gardeners grow abundant, 
-                  healthy plants using sustainable and organic methods.
+                  Written by the team at Nature&apos;s Way Soil, a family farm in Snow Hill, North Carolina
+                  that makes liquid fertilizers, biochar and living compost.
                 </p>
               </div>
             </div>
@@ -219,17 +214,16 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
           {/* CTA Section */}
           <div className="mt-12 bg-nature-green-50 rounded-2xl p-8 text-center">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Ready to Put This Knowledge to Work?
+              Ready to put this into practice?
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Give your garden the foundation it needs with our premium organic soil mixes. 
-              Specially formulated for healthy plant growth and sustainable gardening.
+              Made on our family farm in Snow Hill, NC. Save 15% when you buy direct.
             </p>
             <Link
-              href="/shop"
+              href={cta.href}
               className="inline-flex items-center px-6 py-3 bg-nature-green-600 text-white font-semibold rounded-lg hover:bg-nature-green-700 transition-colors"
             >
-              Shop Premium Soil Mixes
+              {cta.button}
               <svg 
                 className="ml-2 w-5 h-5" 
                 fill="none" 

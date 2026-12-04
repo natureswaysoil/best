@@ -68,6 +68,45 @@ const faqs = [
   },
 ];
 
+const SITE = 'https://www.natureswaysoil.com';
+const dogPageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      '@id': `${SITE}/dog-urine-lawn-repair#product`,
+      name: "Nature's Way Soil Dog Urine Neutralizer & Lawn Repair",
+      description: 'Enzyme and humic-acid lawn treatment for yellow spots caused by dog urine. Works at the soil level to help grass recover over time. Not a dye, no green colorants. Pet-safe when used as directed.',
+      image: [`${SITE}/images/products/NWS_014/main.jpg`],
+      sku: dogProducts.small.sku,
+      category: 'Lawn Care',
+      brand: { '@type': 'Brand', name: "Nature's Way Soil" },
+      offers: [{
+        '@type': 'Offer',
+        name: dogProducts.small.sizeName,
+        sku: dogProducts.small.sku,
+        price: dogProducts.small.price.toFixed(2),
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        url: `${SITE}/dog-urine-lawn-repair`,
+        seller: { '@type': 'Organization', name: "Nature's Way Soil" },
+      }],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Dog Urine Lawn Repair', item: `${SITE}/dog-urine-lawn-repair` },
+      ],
+    },
+  ],
+};
+
 function GuideButton({ children, secondary = false }: { children: React.ReactNode; secondary?: boolean }) {
   return (
     <Link
@@ -135,13 +174,16 @@ export default function DogUrineLawnRepair() {
   return (
     <Layout>
       <Head>
-        <title>Fix Yellow Dog Spots From the Soil Up | Nature&apos;s Way Soil</title>
+        <title>Dog Urine Lawn Spot Repair, No Green Dye | Nature&apos;s Way Soil</title>
         <meta
           name="description"
-          content="Nature’s Way Soil Dog Urine Neutralizer & Lawn Revitalizer helps support lawn recovery where dog urine has stressed grass and soil. Order direct."
+          content="Enzyme and humic-acid treatment that helps grass recover from dog urine spots over time. Not a dye, no green colorants. Save 15% when you buy direct."
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://www.natureswaysoil.com/dog-urine-lawn-repair" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(dogPageSchema) }}
+        />
       </Head>
 
       <main className="bg-stone-50 text-gray-900">
@@ -153,7 +195,7 @@ export default function DogUrineLawnRepair() {
                   Dog Lawn Recovery • Soil-First Formula
                 </span>
                 <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                  Fix Yellow Dog Spots From the Soil Up
+                  Repair Dog Urine Spots From the Soil Up
                 </h1>
                 <p className="text-xl text-nature-green-50 mb-8 leading-relaxed">
                   Nature&apos;s Way Soil Dog Urine Neutralizer & Lawn Revitalizer helps support lawn recovery where dog urine has stressed the grass and soil — without relying on temporary green dye.

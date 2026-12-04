@@ -90,18 +90,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="text-gray-300 hover:text-white transition-colors">
-                  Microbe-Rich Fertilizers
+                <Link href="/dog-urine-lawn-repair" className="text-gray-300 hover:text-white transition-colors">
+                  Dog Spot Lawn Repair
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="text-gray-300 hover:text-white transition-colors">
-                  Premium Biochar
+                <Link href="/compacted-clay-soil" className="text-gray-300 hover:text-white transition-colors">
+                  Clay Soil Conditioners
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="text-gray-300 hover:text-white transition-colors">
-                  Natural Compost
+                <Link href="/product/liquid-biochar-soil-conditioner" className="text-gray-300 hover:text-white transition-colors">
+                  Liquid Biochar
+                </Link>
+              </li>
+              <li>
+                <Link href="/pasture-hay-farmers" className="text-gray-300 hover:text-white transition-colors">
+                  Hay &amp; Pasture
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-gray-300 hover:text-white transition-colors">
+                  Guides
                 </Link>
               </li>
             </ul>

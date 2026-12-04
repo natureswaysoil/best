@@ -9,7 +9,7 @@ export default function Returns() {
         <title>Returns & Refunds - Nature's Way Soil</title>
         <meta name="description" content="Return and refund policy for Nature's Way Soil products. Learn how to request a return or exchange." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/returns" /></Head>
 
       <Layout>
         <div className="max-w-4xl mx-auto px-4 py-16">

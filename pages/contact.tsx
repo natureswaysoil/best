@@ -33,7 +33,7 @@ export default function Contact() {
         <title>Contact Us - Nature's Way Soil</title>
         <meta name="description" content="Get in touch with Nature's Way Soil for questions about our natural fertilizers, soil amendments, and gardening advice." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/contact" /></Head>
 
       <Layout>
         {/* Hero Section */}

@@ -89,7 +89,7 @@ export default function Shop({ products, categories }: ShopProps) {
         <title>Shop - Nature's Way Soil Products</title>
         <meta name="description" content="Browse our selection of natural fertilizers, biochar, and compost products for healthier soil and better plant growth." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/shop" /></Head>
 
       <Layout>
         <div className="max-w-7xl mx-auto px-4 py-8">
