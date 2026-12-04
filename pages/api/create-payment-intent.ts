@@ -1,6 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import Stripe from 'stripe';
 import { getServiceSupabase } from '../../lib/supabase';
+import { resolveCheckoutItem } from '../../lib/checkoutCatalog';
+import { couponDiscountCents, findCoupon } from '../../lib/coupons';
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -170,13 +172,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const {
       productId,
-      productName,
       sizeName,
       sku,
       price,
       quantity = 1,
       couponCode,
-      couponDiscount = 0,
       customer,
       address,
     } = req.body as {
@@ -187,13 +187,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       price?: number;
       quantity?: number;
       couponCode?: string;
+      /** Ignored: the discount is recomputed on the server. */
       couponDiscount?: number;
       customer?: CustomerDetails;
       address?: AddressDetails;
     };
 
-    if (!productId || !productName || typeof price !== 'number') {
-      return res.status(400).json({ error: 'Missing required product information' });
+    // Never trust a price or discount sent by the browser: look the item up in
+    // the server-side catalog and work out any coupon discount here.
+    const catalogItem = resolveCheckoutItem(productId, sku, sizeName);
+    if (!catalogItem) {
+      return res.status(400).json({ error: 'Product or size is unavailable' });
+    }
+    if (typeof price === 'number' && Math.round(price * 100) !== Math.round(catalogItem.price * 100)) {
+      console.warn('create-payment-intent: client price ignored', { productId, sku, clientPrice: price, catalogPrice: catalogItem.price });
     }
 
     if (!address) {
@@ -205,7 +212,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const sanitizedQuantity = Math.max(1, Math.floor(quantity));
-    const unitAmount = Math.round(price * 100);
+    const unitAmount = Math.round(catalogItem.price * 100);
 
     if (!Number.isFinite(unitAmount) || unitAmount <= 0) {
       return res.status(400).json({ error: 'Invalid price provided' });
@@ -213,7 +220,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const stateCode = (address.state || '').trim().toUpperCase();
     const subtotalCents = unitAmount * sanitizedQuantity;
-    const discountCents = Math.max(0, Math.round(couponDiscount || 0));
+    const appliedCoupon = findCoupon(couponCode);
+    const discountCents = Math.min(subtotalCents, couponDiscountCents(couponCode, subtotalCents));
     const subtotalAfterDiscountCents = Math.max(0, subtotalCents - discountCents);
     const shippingCents = calculateShipping(subtotalAfterDiscountCents, stateCode);
     const { taxCents, taxRate } = calculateTax(subtotalAfterDiscountCents, shippingCents, stateCode);
@@ -228,20 +236,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       automatic_payment_methods: { enabled: true },
       receipt_email: customer?.email,
       metadata: {
-        product_id: productId,
-        product_name: productName,
-        size_name: sizeName || '',
-        sku: sku || '',
+        product_id: catalogItem.productId,
+        product_name: catalogItem.productName,
+        size_name: catalogItem.sizeName,
+        sku: catalogItem.sku,
         quantity: String(sanitizedQuantity),
         subtotal_cents: String(subtotalCents),
         discount_cents: discountCents > 0 ? String(discountCents) : '0',
-        coupon_code: couponCode || '',
+        coupon_code: discountCents > 0 ? appliedCoupon?.code ?? '' : '',
         shipping_cents: String(shippingCents),
         tax_cents: String(taxCents),
         tax_rate_percent: taxRatePercent.toFixed(4),
         state: stateCode,
       },
-      description: sizeName ? `${productName} – ${sizeName}` : productName,
+      description: catalogItem.sizeName ? `${catalogItem.productName} – ${catalogItem.sizeName}` : catalogItem.productName,
     });
 
     // Save order to Supabase
@@ -281,7 +289,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         // Save order item
         const orderItemData = {
           order_id: order.id,
-          sku: sku || `${productId}-${sizeName || 'default'}`,
+          sku: catalogItem.sku,
           qty: sanitizedQuantity,
           unit_price: Number((unitAmount / 100).toFixed(2)),
         };
@@ -316,7 +324,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         tax: taxCents,
         total: totalCents,
         taxRatePercent,
-        couponCode: couponCode || null,
+        couponCode: discountCents > 0 ? appliedCoupon?.code ?? null : null,
       },
     });
   } catch (error) {
