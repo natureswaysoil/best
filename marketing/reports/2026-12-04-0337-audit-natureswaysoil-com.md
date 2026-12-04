@@ -33,6 +33,22 @@ Weighted: 0.30×40 + 0.20×35 + 0.20×45 + 0.15×45 + 0.15×25 = 38.5. Area scor
 - **PR #90 (open, merge first):** Buy Now checkout charged the price and discount sent by the browser; now computed on the server. Also fixes the checkout total that subtracted the discount twice.
 - **PR #91 (open):** removes the 12 templated gardening posts and redirects them; repoints 6 redirects so there are no chains. Covers SEO fix #1 and the content strategist's top finding.
 
+## Status (updated Dec 4, 1:30 pm ET)
+
+| Action | Status |
+|---|---|
+| 1. Checkout security + templated posts | Done: PR #90 and #91 merged |
+| 2. Stop the outside daily article job | Found: Cloud Run `blog-generator` + Cloud Scheduler `blog-generation-daily` (us-east1), from the `natureswaysoil/video` repo. Owner to pause: `gcloud scheduler jobs pause blog-generation-daily --location=us-east1`. Video workflow made manual-only in PR #95 |
+| 3. Claim-compliance sweep | PR #93 (testimonials, "first order" wording and "Since 1955" wait on owner) |
+| 4. Landing-page notes, Gmail, internal UTMs | PR #93 |
+| 5. Measurement | PR #95 (purchase event on Buy Now, UTMs on social links); owner to place test orders |
+| 6. One offer, one shipping rule | Waiting on owner decisions |
+| 7. Coverage tables | Waiting on label coverage figures |
+| 8. Cost cuts | Owner and bookkeeper |
+| 9. Reviews program | Not started |
+| 10. SEO structure | PR #94 (guide links, blog schema, per-size offers, canonicals, noindex, duplicate product URLs); slug migration and page merges left for later |
+| Extra | 6 duplicate Vercel projects deleted |
+
 ## Top 10 actions (ranked by impact ÷ effort)
 
 | # | Action | Tag | Impact | Owner input needed |
