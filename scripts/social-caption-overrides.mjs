@@ -9,8 +9,19 @@ export function buildForcedSocialContent({ product, platform, baseUrl }) {
     if (/^https?:\/\//i.test(candidate)) return candidate;
     return new URL(candidate || '/', `${String(baseUrl).replace(/\/+$/, '')}/`).toString();
   };
-  const fullFunnelUrl = absoluteUrl(funnelUrl);
-  const fullCheckoutUrl = absoluteUrl(checkoutUrl);
+  // Tag links so GA4 credits the platform (bare links show up as "direct").
+  const withUtm = (url, content) => {
+    const tagged = new URL(url);
+    if (!tagged.searchParams.has('utm_source')) {
+      tagged.searchParams.set('utm_source', String(platform || 'social').toLowerCase());
+      tagged.searchParams.set('utm_medium', 'social');
+      tagged.searchParams.set('utm_campaign', `product_${String(product.id || 'video').toLowerCase()}`);
+      tagged.searchParams.set('utm_content', content);
+    }
+    return tagged.toString();
+  };
+  const fullFunnelUrl = withUtm(absoluteUrl(funnelUrl), 'funnel');
+  const fullCheckoutUrl = withUtm(absoluteUrl(checkoutUrl), 'checkout');
 
   if (!hook && !caption) return null;
 

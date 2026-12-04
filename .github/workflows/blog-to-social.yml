@@ -10,12 +10,9 @@ name: Blog to Social Video
 # artifact). Remove the reviewer to post fully automatically.
 
 on:
-  workflow_run:
-    workflows: ['Auto-Generate Blog Content']
-    types: [completed]
-  schedule:
-    # Fallback pass for posts added by hand; skips anything already handled.
-    - cron: '30 15 * * *'
+  # Manual only (Dec 2026). Automatic runs were turned off with the blog
+  # generator; new hand-written posts should be turned into video on purpose,
+  # after review. Run it from the Actions tab with the post's slug.
   workflow_dispatch:
     inputs:
       slug:
