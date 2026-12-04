@@ -8,7 +8,7 @@ interface FreeShippingProgressProps {
 
 const FreeShippingProgress: React.FC<FreeShippingProgressProps> = ({
   currentTotal,
-  threshold = 50.00,
+  threshold = 75.00,
   className = '',
 }) => {
   const progress = Math.min((currentTotal / threshold) * 100, 100);

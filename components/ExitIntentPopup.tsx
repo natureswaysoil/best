@@ -157,9 +157,9 @@ export default function ExitIntentPopup({ onClose }: ExitIntentPopupProps) {
                   <Gift className="w-10 h-10" />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold mb-2">Save 15% when you buy direct</h2>
+              <h2 className="text-3xl font-bold mb-2">15% off your first order</h2>
               <p className="text-nature-green-100 text-xl">
-                Ordering from our farm instead of Amazon saves you 15%
+                Order direct from our farm and save 15% on your first order
               </p>
             </div>
 

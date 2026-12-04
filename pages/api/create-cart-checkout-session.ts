@@ -26,7 +26,7 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse) {
   const couponCode = typeof req.body?.couponCode === 'string' ? req.body.couponCode.trim().toUpperCase() : '';
   if (couponCode && couponCode !== 'SAVE15') return res.status(400).json({error:'Invalid coupon code'});
   const discount = couponCode === 'SAVE15' ? Math.round(subtotal * 0.15) : 0;
-  const shipping = subtotal >= 5000 ? 0 : 995;
+  const shipping = subtotal >= 7500 ? 0 : 995;
   const rawOrigin = String(req.headers.origin || process.env.NEXT_PUBLIC_SITE_URL || 'https://natureswaysoil.com').trim();
   const origin = (rawOrigin.startsWith('http://') || rawOrigin.startsWith('https://') ? rawOrigin : `https://${rawOrigin}`).replace(/\/$/, '');
   const successPath = path(req.body?.successPath,'/cart-success?session_id={CHECKOUT_SESSION_ID}');

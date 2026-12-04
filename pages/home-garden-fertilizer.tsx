@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { Leaf, CheckCircle, Star, Truck, Shield, Droplets } from 'lucide-react';
+import { Leaf, CheckCircle, Truck, Shield, Droplets } from 'lucide-react';
 import Layout from '../components/Layout';
 
 export default function HomeGardenFertilizer() {
@@ -49,7 +49,7 @@ export default function HomeGardenFertilizer() {
                 </div>
                 <div className="mt-6 flex items-center gap-2 text-sm text-gray-500">
                   <Truck className="w-4 h-4 text-nature-green-600" />
-                  <span>Free shipping on orders over $50</span>
+                  <span>Free shipping on orders over $75</span>
                 </div>
               </div>
               <div className="relative">
@@ -213,48 +213,6 @@ export default function HomeGardenFertilizer() {
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="section-padding bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">What Gardeners Are Saying</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  quote: "My tomatoes doubled in size compared to last year. I'll never go back to synthetic fertilizers.",
-                  author: 'Sarah M.',
-                  location: 'Home gardener, Ohio',
-                },
-                {
-                  quote: 'The liquid fertilizer is so easy to use. My herbs are thriving and my kids can help apply it safely.',
-                  author: 'James R.',
-                  location: 'Backyard gardener, Texas',
-                },
-                {
-                  quote: 'Within two weeks of using the living compost, I could see my roses were greener and more vibrant.',
-                  author: 'Linda T.',
-                  location: 'Flower gardener, California',
-                },
-              ].map((review) => (
-                <div key={review.author} className="bg-white rounded-2xl p-8 shadow-sm">
-                  <div className="flex mb-4">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-6 italic leading-relaxed">"{review.quote}"</p>
-                  <div>
-                    <p className="font-semibold text-gray-900">{review.author}</p>
-                    <p className="text-sm text-gray-500">{review.location}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
         <section className="section-padding bg-white">
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
@@ -274,7 +232,7 @@ export default function HomeGardenFertilizer() {
             </div>
             <div className="mt-6 flex items-center justify-center gap-6 text-sm text-gray-500">
               <span className="flex items-center gap-1">
-                <CheckCircle className="w-4 h-4 text-nature-green-600" /> Free shipping over $50
+                <CheckCircle className="w-4 h-4 text-nature-green-600" /> Free shipping over $75
               </span>
               <span className="flex items-center gap-1">
                 <CheckCircle className="w-4 h-4 text-nature-green-600" /> Made fresh weekly
