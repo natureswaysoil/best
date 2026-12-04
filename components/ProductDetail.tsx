@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -5,6 +6,7 @@ import { Check, Leaf, Pause, Play, Shield, ShoppingCart, Truck, Volume2, VolumeX
 import Layout from '../components/Layout';
 import { addCartItem } from '../lib/cart';
 import { trackAddToCart, trackViewItem } from '../lib/ga4';
+import { GUIDES, PRODUCT_GUIDE } from '../data/guides';
 import { FarmTransparency, WhyItWorks, PracticalGuidance, HelpfulContact, GentleGuarantee } from './AuthenticConversion';
 
 type SizeOption = { name: string; price: number; sku?: string };
@@ -184,6 +186,12 @@ export default function ProductDetail({ product }: ProductDetailProps) {
           </div>
 
           {product.usage?.length ? <div className="border rounded-2xl p-5 mb-8"><h2 className="font-bold text-lg mb-3">How to use it</h2><ol className="space-y-3">{product.usage.map((step, i) => <li key={i} className="flex gap-3"><span className="w-7 h-7 rounded-full bg-nature-green-100 text-nature-green-800 font-bold flex items-center justify-center flex-none">{i + 1}</span><span className="text-gray-700">{step}</span></li>)}</ol></div> : null}
+          {PRODUCT_GUIDE[product.id] && (
+            <p className="mb-8 text-gray-700">
+              Want the background first? Read our guide:{' '}
+              <Link href={GUIDES[PRODUCT_GUIDE[product.id]].href} className="font-semibold text-nature-green-700 underline">{GUIDES[PRODUCT_GUIDE[product.id]].label}</Link>.
+            </p>
+          )}
         </div>
       </div>
 

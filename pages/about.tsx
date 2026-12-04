@@ -9,7 +9,7 @@ export default function About() {
         <title>About Us - Nature's Way Soil</title>
         <meta name="description" content="Nature's Way Soil is a family farm in Snow Hill, North Carolina making liquid fertilizers, biochar and living compost for lawns, gardens and pastures." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/about" /></Head>
 
       <Layout>
         {/* Hero Section */}

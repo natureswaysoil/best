@@ -8,7 +8,7 @@ export default function Privacy() {
         <title>Privacy Policy - Nature's Way Soil</title>
         <meta name="description" content="Privacy policy for Nature's Way Soil website and services." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/privacy" /></Head>
 
       <Layout>
         <div className="max-w-4xl mx-auto px-4 py-16">

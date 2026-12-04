@@ -15,6 +15,7 @@ export default function Header({ transparent = false }: HeaderProps) {
     { name: 'Soil Advisor', href: '/soil-advisor' },
     { name: 'Lawn & Pasture', href: '/homeowners-landscapers-government' },
     { name: 'Government', href: '/government' },
+    { name: 'Guides', href: '/blog' },
     { name: 'About', href: '/about' },
   ];
 

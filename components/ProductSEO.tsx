@@ -1,6 +1,21 @@
+import Head from 'next/head';
 import SEO from './SEO';
 
 const SITE_URL = 'https://www.natureswaysoil.com';
+const FALLBACK_IMAGE = `${SITE_URL}/images/hero-poster.jpg`;
+
+// Matches pages/terms.tsx "Returns and Refunds": 30 days, unused items in original
+// packaging, customer pays return shipping unless the item is defective.
+export const RETURN_POLICY = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'US',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 30,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+  itemCondition: 'https://schema.org/NewCondition',
+  merchantReturnLink: `${SITE_URL}/returns`,
+};
 
 type ProductSEOInput = {
   id: string;
@@ -31,33 +46,59 @@ function pageTitle(name: string) {
 /**
  * Canonical URL, Open Graph tags and Product structured data for a product page.
  * `path` is the canonical path, e.g. `/product/NWS_014`.
+ * One Offer per size (with its own SKU and price) plus the store return policy.
+ * No Review/AggregateRating until real, attributable reviews are shown on the page.
  */
 export default function ProductSEO({ product, path }: { product: ProductSEOInput; path: string }) {
-  const prices = (product.sizes?.length ? product.sizes : [{ name: 'Standard', price: product.price }]).map((s) => s.price);
+  const url = `${SITE_URL}${path}`;
+  const sizes = product.sizes?.length ? product.sizes : [{ name: 'Standard', price: product.price, sku: product.id }];
   const images = [...new Set([product.image, ...(product.images || [])].filter(Boolean))]
     .map((src) => src.split('?')[0])
     .filter((src) => !src.endsWith('.svg'))
     .map(absoluteUrl);
-  const url = `${SITE_URL}${path}`;
+  const description = metaDescription(product.description);
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: product.name,
+    description,
+    image: images.length ? images : [FALLBACK_IMAGE],
+    url,
+    sku: sizes[0].sku || product.id,
+    category: product.category,
+    brand: { '@type': 'Brand', name: "Nature's Way Soil" },
+    offers: sizes.map((size) => ({
+      '@type': 'Offer',
+      name: size.name,
+      sku: size.sku || product.id,
+      price: size.price.toFixed(2),
+      priceCurrency: 'USD',
+      availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      url,
+      seller: { '@type': 'Organization', name: "Nature's Way Soil" },
+      hasMerchantReturnPolicy: RETURN_POLICY,
+    })),
+  };
 
   return (
-    <SEO
-      title={pageTitle(product.name)}
-      description={metaDescription(product.description)}
-      url={url}
-      type="product"
-      {...(images[0] && { image: images[0] })}
-      productData={{
-        name: product.name,
-        sku: product.sizes?.[0]?.sku || product.id,
-        category: product.category,
-        images,
-        price: Math.min(...prices),
-        lowPrice: Math.min(...prices),
-        highPrice: Math.max(...prices),
-        offerCount: prices.length,
-        availability: product.inStock ? 'InStock' : 'OutOfStock',
-      }}
-    />
+    <>
+      <SEO
+        title={pageTitle(product.name)}
+        description={description}
+        url={url}
+        type="product"
+        {...(images[0] && { image: images[0] })}
+      />
+      <Head>
+        <script
+          key="product-jsonld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+        />
+      </Head>
+    </>
   );
 }

@@ -26,6 +26,8 @@ const nextConfig = {
       '/product-analysis', '/packing-slip', '/packing-slip/:path*',
       '/cart', '/checkout', '/enhanced-checkout', '/cart-success',
       '/order-success', '/thank-you', '/upsell',
+      // Link-in-bio, package-insert and short ad pages: useful for visitors, thin for search.
+      '/bio', '/guide', '/soil-success-guide', '/pasture-boost', '/soil-boost', '/living-compost',
     ];
     return [
       ...noindexPaths.map((source) => ({
@@ -118,6 +120,10 @@ const nextConfig = {
       { source: '/blog/mulching-magic-how-to-retain-moisture-and-suppress-weeds', destination: '/blog/power-of-compost-and-worm-castings-for-soil', permanent: true },
       { source: '/blog/seasonal-soil-preparation-getting-your-garden-ready-for-wint', destination: '/blog/power-of-compost-and-worm-castings-for-soil', permanent: true },
       { source: '/blog/seasonal-soil-preparation-getting-your-garden-ready-for-fall', destination: '/blog/power-of-compost-and-worm-castings-for-soil', permanent: true },
+
+      // Duplicate product URLs (same product and SKUs as the catalog page).
+      { source: '/product/liquid-kelp-fertilizer', destination: '/product/NWS_006', permanent: true },
+      { source: '/product/organic-tomato-fertilizer', destination: '/product/NWS_003', permanent: true },
 
       // Blog consolidation (Dec 2026): 71 near-duplicate auto-generated posts
       // merged into 7 pillar guides. Keep these permanent redirects so old

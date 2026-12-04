@@ -12,19 +12,20 @@ const PAGES = path.join(ROOT, 'pages');
 
 // Canonical public landing pages only. Do not add aliases/redirect sources here.
 const STATIC_ROUTES = [
-  '', 'shop', 'solutions', 'about', 'bio', 'guide', 'blog', 'contact',
+  '', 'shop', 'solutions', 'about', 'blog', 'contact',
   'government', 'homeowners-landscapers-government',
-  'pasture-boost', 'pasture-lawn-recovery', 'pasture-hay-farmers',
-  'soil-boost', 'soil-recovery-systems', 'soil-success-guide',
+  'pasture-lawn-recovery', 'pasture-hay-farmers',
+  'soil-recovery-systems',
   'liquid-biochar-soil-restoration', 'liquid-biochar',
   'dog-urine-lawn-repair', 'pet-lawn-spot-odor-control',
   'home-garden-fertilizer', 'fruit-tree-fertilizer',
-  'lawn-soil-recovery-system', 'living-compost', 'compacted-clay-soil',
+  'lawn-soil-recovery-system', 'compacted-clay-soil',
   'soil-advisor', 'shipping', 'returns', 'privacy', 'terms',
   // Dedicated product pages that are not in data/products.ts
   'product/fruit-tree-fertilizer', 'product/liquid-biochar-soil-conditioner',
-  'product/liquid-kelp-fertilizer', 'product/organic-tomato-fertilizer',
   'product/lawn-soil-recovery-system',
+  // Not listed (noindexed in next.config.js): bio, guide, soil-success-guide,
+  // pasture-boost, soil-boost, living-compost.
 ];
 
 // URLs in next.config.js that intentionally redirect. A redirect source must never
@@ -77,11 +78,12 @@ try {
   // Generated entries use quoted property names/double-quoted values, while
   // older hand-authored entries use unquoted properties/single-quoted values.
   // Read both formats and keep each article's publication date for <lastmod>.
-  const articlePattern = /(?:^|\n)\s*(?:"slug"|slug):\s*(["'])([^"']+)\1,[\s\S]*?(?:"publishedAt"|publishedAt):\s*(["'])([^"']+)\3/g;
+  const articlePattern = /(?:^|\n)\s*(?:"slug"|slug):\s*(["'])([^"']+)\1,[\s\S]*?(?:"publishedAt"|publishedAt):\s*(["'])([^"']+)\3(?:,\s*(?:"updatedAt"|updatedAt):\s*(["'])([^"']+)\5)?/g;
   const bySlug = new Map();
   for (const match of src.matchAll(articlePattern)) {
-    const [, , slug, , publishedAt] = match;
-    if (!bySlug.has(slug)) bySlug.set(slug, publishedAt);
+    const [, , slug, , publishedAt, , updatedAt] = match;
+    // <lastmod> is the last real change, so rewritten guides show their update date.
+    if (!bySlug.has(slug)) bySlug.set(slug, updatedAt || publishedAt);
   }
   blogArticles = [...bySlug].map(([slug, publishedAt]) => ({ slug, publishedAt }));
 } catch (e) {

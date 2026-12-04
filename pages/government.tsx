@@ -193,7 +193,7 @@ export default function GovernmentPage() {
           name="description"
           content="HUBZone certified and SAM registered supplier of biobased soil restoration, turf recovery, liquid biochar, compost, and outdoor facility-care products. GPC and micro-purchase ready."
         />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/government" /></Head>
 
       <main className="bg-[#f7f8f3] text-[#172317]">
         <div className="bg-[#143d1f] px-4 py-2 text-center text-sm font-semibold text-white">

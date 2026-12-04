@@ -8,7 +8,7 @@ export default function Terms() {
         <title>Terms of Service - Nature's Way Soil</title>
         <meta name="description" content="Terms of service for Nature's Way Soil website and products." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <link rel="canonical" href="https://www.natureswaysoil.com/terms" /></Head>
 
       <Layout>
         <div className="max-w-4xl mx-auto px-4 py-16">
