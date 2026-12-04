@@ -239,7 +239,7 @@ export const allProducts: ProductData[] = [
   videoWebm: '/videos/NWS_011.webm',
   videoPoster: '/videos/NWS_011-catalog-v2.jpg',
     sizes: [
-      { name: '32 oz', price: 19.99, sku: 'FP-AL1H-WYNQ' },
+      { name: '32 oz', price: 29.99, sku: 'FP-AL1H-WYNQ' },
       { name: '1 Gallon', price: 39.99, sku: 'IT-ADBS-CXUC' },
       { name: '2.5 Gallon', price: 69.99, sku: 'GA-TZ69-N9XK' }
     ],
