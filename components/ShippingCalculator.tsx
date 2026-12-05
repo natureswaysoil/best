@@ -244,7 +244,7 @@ const ShippingCalculator: React.FC<ShippingCalculatorProps> = ({
         <div className="mt-4">
           {(() => {
             const subtotal = items.reduce((total, item) => total + (item.price * item.quantity), 0);
-            const freeShippingThreshold = 50.00;
+            const freeShippingThreshold = 75.00;
             
             if (subtotal >= freeShippingThreshold) {
               return (
@@ -265,7 +265,7 @@ const ShippingCalculator: React.FC<ShippingCalculatorProps> = ({
                     💡 <strong>Add ${needed.toFixed(2)} more</strong> to your order to qualify for FREE standard shipping!
                   </p>
                   <p className="text-xs text-blue-700 mt-1">
-                    Standard shipping FREE over $50 • Expedited & overnight are always paid premium options
+                    Standard shipping FREE over $75 • Expedited & overnight are always paid premium options
                   </p>
                 </div>
               );

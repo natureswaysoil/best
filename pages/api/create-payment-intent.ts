@@ -70,7 +70,7 @@ const FREE_SHIPPING_THRESHOLD_CENTS = Math.max(
   Math.round(
     readNumber(
       ['NWS_FREE_SHIPPING_THRESHOLD_CENTS', 'NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD_CENTS'],
-      5000,
+      7500,
     ),
   ),
 );

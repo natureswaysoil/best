@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { CheckCircle, Star, Leaf, Shield, Zap } from 'lucide-react';
+import { CheckCircle, Leaf, Shield, Zap } from 'lucide-react';
 import Layout from '../components/Layout';
 
 export default function PastureHayFarmers() {
@@ -202,48 +202,6 @@ export default function PastureHayFarmers() {
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="section-padding bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Farmers Trust Nature's Way Soil</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  quote: "I've tried every fertilizer out there for my hay fields. This is the first one that noticeably improved tonnage per acre without worrying about my horses.",
-                  author: 'Dale W.',
-                  location: 'Hay farmer, Kentucky',
-                },
-                {
-                  quote: "The pastures are greener than they've been in years. My horses went right back on the field the same day I applied it.",
-                  author: 'Rachel F.',
-                  location: 'Horse property owner, Texas',
-                },
-                {
-                  quote: 'We run an organic operation. This product fits perfectly — natural ingredients, works fast, and no chemical runoff into our pond.',
-                  author: 'Stan M.',
-                  location: 'Organic farm, Missouri',
-                },
-              ].map((review) => (
-                <div key={review.author} className="bg-white rounded-2xl p-8 shadow-sm">
-                  <div className="flex mb-4">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-6 italic leading-relaxed">"{review.quote}"</p>
-                  <div>
-                    <p className="font-semibold text-gray-900">{review.author}</p>
-                    <p className="text-sm text-gray-500">{review.location}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
         <section className="section-padding bg-white">
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
@@ -263,7 +221,7 @@ export default function PastureHayFarmers() {
             </div>
             <div className="mt-6 flex items-center justify-center gap-6 text-sm text-gray-500">
               <span className="flex items-center gap-1">
-                <CheckCircle className="w-4 h-4 text-nature-green-600" /> Free shipping over $50
+                <CheckCircle className="w-4 h-4 text-nature-green-600" /> Free shipping over $75
               </span>
               <span className="flex items-center gap-1">
                 <CheckCircle className="w-4 h-4 text-nature-green-600" /> Livestock-safe
