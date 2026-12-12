@@ -15,7 +15,7 @@ const ShippingCostBreakdown: React.FC<ShippingCostBreakdownProps> = ({
   isFreeShipping,
   className = '',
 }) => {
-  const freeShippingThreshold = 50.00;
+  const freeShippingThreshold = 75.00;
   const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
 
   return (
@@ -53,7 +53,7 @@ const ShippingCostBreakdown: React.FC<ShippingCostBreakdownProps> = ({
               <span className="font-medium text-green-800">Free Shipping Applied!</span>
             </div>
             <p className="text-sm text-green-700">
-              Your order is over $50, so shipping is completely free. No hidden fees!
+              Your order is over $75, so shipping is completely free. No hidden fees!
             </p>
           </div>
         ) : (
@@ -63,7 +63,7 @@ const ShippingCostBreakdown: React.FC<ShippingCostBreakdownProps> = ({
               <span className="font-medium text-orange-800">Shipping Charges Apply</span>
             </div>
             <p className="text-sm text-orange-700 mb-2">
-              Orders under $50 are charged shipping fees based on weight and delivery speed.
+              Orders under $75 are charged shipping fees based on weight and delivery speed.
             </p>
             {amountToFreeShipping > 0 && (
               <p className="text-sm text-orange-800 font-medium">
@@ -78,10 +78,10 @@ const ShippingCostBreakdown: React.FC<ShippingCostBreakdownProps> = ({
           <h4 className="font-medium text-blue-800 mb-2">Free Shipping Policy</h4>
           <div className="text-sm text-blue-700 space-y-1">
             <div className="flex items-center gap-2">
-              <span className={subtotal >= 50 ? 'text-green-500' : 'text-gray-400'}>
-                {subtotal >= 50 ? '✅' : '○'}
+              <span className={subtotal >= 75 ? 'text-green-500' : 'text-gray-400'}>
+                {subtotal >= 75 ? '✅' : '○'}
               </span>
-              <span><strong>Standard Shipping FREE over $50</strong></span>
+              <span><strong>Standard Shipping FREE over $75</strong></span>
             </div>
             <div className="flex items-center gap-2 text-gray-600">
               <span>💰</span>
@@ -95,7 +95,7 @@ const ShippingCostBreakdown: React.FC<ShippingCostBreakdownProps> = ({
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
             <h4 className="font-medium text-gray-800 mb-2">Why Am I Paying Shipping?</h4>
             <div className="text-sm text-gray-700 space-y-1">
-              <p>• Your order is <strong>${subtotal.toFixed(2)}</strong> (under $50 free shipping threshold)</p>
+              <p>• Your order is <strong>${subtotal.toFixed(2)}</strong> (under $75 free shipping threshold)</p>
               <p>• Shipping cost includes packaging, handling, and delivery</p>
               <p>• Cost calculated by weight, distance, and delivery speed</p>
               <p>• No markup - we pass carrier rates directly to you</p>
