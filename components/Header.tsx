@@ -35,7 +35,7 @@ export default function Header({ transparent = false }: HeaderProps) {
             </div>
           </div>
           <div className={`text-xs ${transparent ? 'text-white/90' : 'text-nature-green-600'}`}>
-            Free shipping on orders over $50!
+            Free shipping on orders over $75!
           </div>
         </div>
       </div>

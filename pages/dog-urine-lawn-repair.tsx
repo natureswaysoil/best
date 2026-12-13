@@ -177,7 +177,7 @@ export default function DogUrineLawnRepair() {
         <title>Dog Urine Lawn Spot Repair, No Green Dye | Nature&apos;s Way Soil</title>
         <meta
           name="description"
-          content="Enzyme and humic-acid treatment that helps grass recover from dog urine spots over time. Not a dye, no green colorants. Save 15% when you buy direct."
+          content="Enzyme and humic-acid treatment that helps grass recover from dog urine spots over time. Not a dye, no green colorants. 15% off your first direct order."
         />
         <link rel="canonical" href="https://www.natureswaysoil.com/dog-urine-lawn-repair" />
         <script
