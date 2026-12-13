@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { GetServerSideProps } from 'next';
 import { getServiceSupabase } from '../../lib/supabase';
+import { authorizePackingSlip } from '../../lib/packingAuth';
 
 type OrderRow = {
   id: string;
@@ -43,6 +44,7 @@ export default function AdminOrders({ orders, secret, error }: Props) {
         <div>
           <h1 style={{ margin: 0, color: '#14532d' }}>Website Orders</h1>
           <p style={{ marginTop: 6, color: '#4b5563' }}>Print packing slips and open ShipStation in one click.</p>
+          <Link href="/admin/packing-station" style={{ color: '#14532d', fontWeight: 700 }}>Open Packing Station — watch for new orders</Link>
         </div>
         <button onClick={() => window.print()} style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #14532d', background: '#14532d', color: 'white', fontWeight: 700 }}>
           Print Page
@@ -130,11 +132,12 @@ const th: React.CSSProperties = { textAlign: 'left', padding: 12, borderBottom: 
 const td: React.CSSProperties = { padding: 12, borderBottom: '1px solid #e5e7eb', verticalAlign: 'top' };
 
 export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
-  const configuredSecret = process.env.PRINT_QUEUE_SECRET || process.env.PRINT_SLIP_TOKEN;
-  const providedSecret = Array.isArray(ctx.query.secret) ? ctx.query.secret[0] : ctx.query.secret;
-
-  if (!configuredSecret || providedSecret !== configuredSecret) {
+  if (!authorizePackingSlip({ headers: ctx.req.headers, query: ctx.query, cookies: ctx.req.cookies }, ctx.res)) {
     return { notFound: true };
+  }
+  // Exchange emailed/bookmarked credentials before rendering or loading scripts.
+  if (ctx.query.secret !== undefined || ctx.query.token !== undefined) {
+    return { redirect: { destination: '/admin/orders', permanent: false } };
   }
 
   try {
@@ -146,15 +149,15 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
       .limit(100);
 
     if (error) {
-      return { props: { orders: [], secret: providedSecret as string, error: error.message } };
+      return { props: { orders: [], secret: '', error: error.message } };
     }
 
-    return { props: { orders: (data || []) as OrderRow[], secret: providedSecret as string } };
+    return { props: { orders: (data || []) as OrderRow[], secret: '' } };
   } catch (error) {
     return {
       props: {
         orders: [],
-        secret: providedSecret as string,
+        secret: '',
         error: error instanceof Error ? error.message : 'Unable to load orders.',
       },
     };

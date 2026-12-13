@@ -31,10 +31,10 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse) {
   const origin = (rawOrigin.startsWith('http://') || rawOrigin.startsWith('https://') ? rawOrigin : `https://${rawOrigin}`).replace(/\/$/, '');
   const successPath = path(req.body?.successPath,'/cart-success?session_id={CHECKOUT_SESSION_ID}');
   const cancelPath = path(req.body?.cancelPath,'/cart');
-  const summary = normalized.map(x=>`${x.quantity}x ${x.product.id}`).join(', ').slice(0,500);
+  const summary = normalized.map(x=>`${x.quantity}x ${x.product.name}${x.size?.name ? ` (${x.size.name})` : ''}`).join(', ').slice(0,480);
   const totalQty = normalized.reduce((sum,x)=>sum+x.quantity,0);
   const metadata = { product_id:'CART', product_name:`Multi-item order: ${summary}`.slice(0,500), size_name:'See packing slip', sku:normalized.map(x=>x.size?.sku||x.product.id).join(',').slice(0,500), quantity:String(totalQty), subtotal_cents:String(subtotal), discount_cents:String(discount), coupon_code:couponCode, shipping_cents:String(shipping), source:'website-cart' };
-  const lineItems:Stripe.Checkout.SessionCreateParams.LineItem[] = normalized.map(({product,size,quantity,price})=>({ price_data:{currency:'usd',unit_amount:Math.round(price*100),product_data:{name:size?.name?`${product.name} – ${size.name}`:product.name,metadata:{productId:product.id,sizeName:size?.name||'',sku:size?.sku||product.id}}},quantity }));
+  const lineItems:Stripe.Checkout.SessionCreateParams.LineItem[] = normalized.map(({product,size,quantity,price})=>({ price_data:{currency:'usd',unit_amount:Math.round(price*100),product_data:{name:size?.name?`${product.name} – ${size.name}`:product.name,metadata:{productId:product.id,productName:product.name.slice(0,500),sizeName:size?.name||'',sku:size?.sku||product.id}}},quantity }));
 
   try {
     const coupon = couponCode === 'SAVE15' ? await getFirstOrderCoupon(stripe) : null;

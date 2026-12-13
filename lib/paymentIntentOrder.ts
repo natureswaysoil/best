@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { Resend } from 'resend';
+import { getPackingSlipUrl, packingStationUrl } from './packingAuth';
 
 const DEFAULT_RECIPIENT = 'natureswaysoil@gmail.com';
 
@@ -17,11 +18,7 @@ export function money(cents: number | null | undefined): string {
 }
 
 export function paymentIntentPackingSlipUrl(paymentIntentId: string): string {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://natureswaysoil.com').replace(/\/$/, '');
-  const token = process.env.PRINT_SLIP_TOKEN || process.env.PRINT_QUEUE_SECRET || '';
-  return `${siteUrl}/api/packing-slip/payment/${encodeURIComponent(paymentIntentId)}${
-    token ? `?token=${encodeURIComponent(token)}` : ''
-  }`;
+  return getPackingSlipUrl('payment', paymentIntentId);
 }
 
 function addressHtml(address: Stripe.Address | null | undefined): string {
@@ -38,6 +35,8 @@ export async function sendPaymentIntentOrderNotification(
   paymentIntent: Stripe.PaymentIntent,
   _idempotencyReference?: string,
 ) {
+  // Keep callers compatible; all notification paths share the payment's stable key.
+  void _idempotencyReference;
   if (!process.env.RESEND_API_KEY) {
     throw new Error('RESEND_API_KEY is not configured');
   }
@@ -73,6 +72,8 @@ export async function sendPaymentIntentOrderNotification(
       </table>
       <p style="margin-top:20px">
         <a href="${escapeHtml(packingSlipUrl)}" style="background:#2d5016;color:white;padding:10px 20px;text-decoration:none;border-radius:4px">Open / Print Packing Slip</a>
+        &nbsp;
+        <a href="${escapeHtml(packingStationUrl())}" style="color:#2d5016;font-weight:bold">Open Packing Station</a>
         &nbsp;
         <a href="https://dashboard.stripe.com/payments/${encodeURIComponent(paymentIntent.id)}" style="background:#111827;color:white;padding:10px 20px;text-decoration:none;border-radius:4px">View in Stripe</a>
       </p>

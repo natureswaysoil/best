@@ -4,15 +4,14 @@ import { Resend } from 'resend';
 import { getServiceSupabase } from '../../../lib/supabase';
 import { sendOrderConfirmation } from '../../../lib/resend';
 
-import { sendPaymentIntentOrderNotification } from '../../../lib/paymentIntentOrder';
+import { escapeHtml, sendPaymentIntentOrderNotification } from '../../../lib/paymentIntentOrder';
+import { getPackingSlipUrl, packingStationUrl } from '../../../lib/packingAuth';
 import { autoPostStripePayment } from '../../../lib/quickbooks-stripe-auto';
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2023-10-16',
 });
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://natureswaysoil.com';
-const printSlipToken = process.env.PRINT_SLIP_TOKEN || process.env.PRINT_QUEUE_SECRET || '';
 const INTERNAL_EMAIL_RECIPIENTS = Array.from(
   new Set([
     'natureswaysoil@natureswaysoil.com',
@@ -42,7 +41,7 @@ function money(cents: number | null | undefined): string {
 
 function safe(value: unknown): string {
   if (value === undefined || value === null || value === '') return 'N/A';
-  return String(value);
+  return escapeHtml(value);
 }
 
 function addressHtml(address?: Stripe.Address | null): string {
@@ -52,7 +51,7 @@ function addressHtml(address?: Stripe.Address | null): string {
     address.line2,
     [address.city, address.state, address.postal_code].filter(Boolean).join(', '),
     address.country,
-  ].filter(Boolean).join('<br>');
+  ].filter(Boolean).map(escapeHtml).join('<br>');
 }
 
 function addressText(address?: Stripe.Address | null): string {
@@ -126,12 +125,12 @@ async function processCheckoutSessionCompleted(sessionId: string) {
   const metadata = session.metadata || {};
   const productName = metadata.productName || metadata.product_name || lineItem?.description || 'Nature’s Way Soil Product';
   const sizeName = metadata.sizeName || metadata.size_name || '';
-  const quantity = lineItem?.quantity || Number(metadata.quantity || 1);
+  const quantity = Number(metadata.quantity) || productLineItems.reduce((sum, item) => sum + (item.quantity || 1), 0) || 1;
   const sku = metadata.sku || '';
   const customerEmail = session.customer_details?.email || session.customer_email || '';
   const customerName = session.customer_details?.name || session.shipping_details?.name || 'Customer';
   const shippingAddress = session.shipping_details?.address || session.customer_details?.address || null;
-  const printableUrl = `${siteUrl}/api/packing-slip/${session.id}${printSlipToken ? `?token=${encodeURIComponent(printSlipToken)}` : ''}`;
+  const printableUrl = getPackingSlipUrl('session', session.id);
   const stripePaymentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.id;
 
   await saveOrderToSupabase(session, lineItem);
@@ -156,10 +155,11 @@ async function processCheckoutSessionCompleted(sessionId: string) {
           <tr><td style="padding:4px 12px 4px 0;vertical-align:top;"><strong>Ship to:</strong></td><td>${addressHtml(shippingAddress)}</td></tr>
         </table>
         <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="${printableUrl}" style="background:#2d5016;color:white;padding:10px 20px;text-decoration:none;border-radius:4px;">Open / Print Packing Slip</a>
+          <a href="${escapeHtml(printableUrl)}" style="background:#2d5016;color:white;padding:10px 20px;text-decoration:none;border-radius:4px;">Open / Print Packing Slip</a>
+          <a href="${escapeHtml(packingStationUrl())}" style="background:#f1f5f0;color:#2d5016;padding:10px 20px;text-decoration:none;border-radius:4px;">Open Packing Station</a>
           <a href="https://dashboard.stripe.com/payments/${stripePaymentId}" style="background:#111827;color:white;padding:10px 20px;text-decoration:none;border-radius:4px;">View in Stripe</a>
         </p>
-        <p style="font-size:12px;color:#666;">Shipping address: ${addressText(shippingAddress)}</p>
+        <p style="font-size:12px;color:#666;">Shipping address: ${escapeHtml(addressText(shippingAddress))}</p>
       `,
     });
   } else {
