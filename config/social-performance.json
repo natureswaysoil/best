@@ -81,7 +81,7 @@
     "winnerBoost": 2,
     "loserPenalty": 1
   },
-  "updatedAt": "2026-12-16T10:11:27.292Z",
+  "updatedAt": "2026-12-17T10:10:38.056Z",
   "source": "stripe_payment_intents",
   "lookbackDays": 14
 }
