@@ -23,7 +23,9 @@ for voice, offers, and claim rules. Live product data lives in `data/products.ts
 5. **Landscapers & government buyers** — bulk sizes, `/homeowners-landscapers-government`.
 
 ## Core offers
-- Save **15% when you buy direct** at checkout (vs. Amazon).
+- Save **15% on your first direct order** at checkout (vs. Amazon). Owner confirmed 2026-12-04: first order only. Say "first order"; never imply it applies to every order.
+- **Free shipping on orders of $75 or more** (owner set 2026-12-04; was $50). Under $75: flat-rate standard shipping.
+- "Family Farm Since 1955" is accurate (owner confirmed 2026-12-04).
 - **30-day returns** on unused products in original packaging (the policy in `pages/terms.tsx`; see Claim rules for wording).
 - Multiple sizes (32 oz → 2.5 gal) on most liquids; bundles on the dog-urine line.
 

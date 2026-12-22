@@ -60,7 +60,7 @@ export default function Terms() {
                 Shipping terms:
               </p>
               <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>Free shipping on orders over $50 to the contiguous United States</li>
+                <li>Free shipping on orders over $75 to the contiguous United States</li>
                 <li>Delivery times are estimates and not guaranteed</li>
                 <li>Risk of loss transfers to you upon delivery to the carrier</li>
                 <li>You are responsible for providing accurate shipping addresses</li>

@@ -119,7 +119,7 @@ export default function SoilRecoverySystems() {
                   </Link>
                 </div>
                 <div className="grid sm:grid-cols-3 gap-3 text-sm">
-                  {['Made by a small family farm', 'Free shipping over $50', 'Direct website support'].map((item) => (
+                  {['Made by a small family farm', 'Free shipping over $75', 'Direct website support'].map((item) => (
                     <div key={item} className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-3">
                       <CheckCircle2 className="w-5 h-5 text-nature-green-200 shrink-0" />
                       <span>{item}</span>

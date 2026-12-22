@@ -129,7 +129,7 @@ export default function SeoProblemLandingPage({
               </div>
               <h2 className="mb-4 text-2xl font-bold text-gray-900">Best fit for</h2>
               <p className="mb-6 leading-relaxed text-gray-700">{audienceNote}</p>
-              <p className="text-sm font-semibold text-green-800">Save 15% when you buy direct · 30-day returns on unused products (see Terms)</p>
+              <p className="text-sm font-semibold text-green-800">15% off your first direct order · 30-day returns on unused products (see Terms)</p>
             </div>
           </div>
         </section>

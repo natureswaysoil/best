@@ -6,7 +6,7 @@ import { CartItem, readCart, writeCart } from '../lib/cart';
 import { allProducts, ProductData } from '../data/products';
 import { trackCheckoutStart } from '../lib/ga4';
 
-const FREE_SHIPPING = 50;
+const FREE_SHIPPING = 75;
 
 type CrossSellRule = { triggerIds: string[]; title: string; reason: string; recommendIds: string[] };
 const CROSS_SELL_RULES: CrossSellRule[] = [

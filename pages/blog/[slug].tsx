@@ -217,7 +217,7 @@ export default function BlogArticlePage({ article, relatedArticles }: BlogArticl
               Ready to put this into practice?
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Made on our family farm in Snow Hill, NC. Save 15% when you buy direct.
+              Made on our family farm in Snow Hill, NC. Save 15% on your first direct order.
             </p>
             <Link
               href={cta.href}

@@ -144,7 +144,7 @@ export default function Home({ featuredProducts, boneMealSizes }: HomeProps) {
         <div className="max-w-6xl mx-auto container-padding grid md:grid-cols-4 gap-6">
           <div className="rounded-2xl border p-6"><Tag className="w-7 h-7 text-amber-700 mb-3"/><h3 className="font-bold text-lg mb-2">15% off your first order</h3><p className="text-gray-600">Code <span className="font-mono font-semibold">SAVE15</span> is applied automatically at checkout.</p></div>
           <div className="rounded-2xl border p-6"><BadgeCheck className="w-7 h-7 text-nature-green-700 mb-3"/><h3 className="font-bold text-lg mb-2">Practical product guidance</h3><p className="text-gray-600">Clear application directions and product-specific use information.</p></div>
-          <div className="rounded-2xl border p-6"><Truck className="w-7 h-7 text-nature-green-700 mb-3"/><h3 className="font-bold text-lg mb-2">Free shipping over $50</h3><p className="text-gray-600">Build a complete solution and unlock free shipping on qualifying orders.</p></div>
+          <div className="rounded-2xl border p-6"><Truck className="w-7 h-7 text-nature-green-700 mb-3"/><h3 className="font-bold text-lg mb-2">Free shipping over $75</h3><p className="text-gray-600">Build a complete solution and unlock free shipping on qualifying orders.</p></div>
           <div className="rounded-2xl border p-6"><Shield className="w-7 h-7 text-nature-green-700 mb-3"/><h3 className="font-bold text-lg mb-2">30-day returns</h3><p className="text-gray-600">Unused products in original packaging can be returned within 30 days.</p></div>
         </div>
       </section>
