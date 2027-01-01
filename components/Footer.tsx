@@ -68,6 +68,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <a
+                  href="https://farmvoicerecords.com"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-gray-300 hover:text-white transition-colors"
+                >
+                  FarmVoice Records
+                </a>
+              </li>
+              <li>
                 <Link href="/terms" className="text-gray-300 hover:text-white transition-colors">
                   Terms of Service
                 </Link>
